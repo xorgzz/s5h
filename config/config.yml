@@ -1,0 +1,3 @@
+- name: Raw ssh keyless
+  comment: Raw ssh pass args on your own without key
+  bash: clear && bash -c 'read -p "Username: " USER; read -p "IP: " IP; ssh $USER@$IP; read -p "Press enter to exit..." __'
