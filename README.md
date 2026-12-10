@@ -78,11 +78,12 @@ Once launched, use the arrow keys to navigate the device list, `Enter` to run th
 
 ## Configuration
 
-Devices are defined as a YAML list. Each entry supports three keys:
+Devices are defined as a YAML list. Each entry supports these keys:
 
 - `name` - the label shown in the menu
 - `comment` - a short description shown below the menu when the entry is selected
 - `bash` - the shell command executed when the entry is chosen (typically an `ssh` command)
+- `group` - optional, one group per device (default: `root`). Devices sharing a group are listed in a submenu. Go back with `..`, `Left`, `Backspace` or `Esc`.
 
 Example `config.yml`:
 

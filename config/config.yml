@@ -1,3 +1,29 @@
+# no group -> root
 - name: Raw ssh keyless
   comment: Raw ssh pass args on your own without key
   bash: clear && bash -c 'read -p "Username: " USER; read -p "IP: " IP; ssh $USER@$IP; read -p "Press enter to exit..." __'
+
+- name: Home NAS
+  comment: Test entry in the Home group
+  group: Home
+  bash: echo "ssh admin@192.168.1.10"; sleep 2
+
+- name: Raspberry Pi
+  comment: Second device in the Home group
+  group: Home
+  bash: echo "ssh pi@192.168.1.20"; sleep 2
+
+- name: Prod web01
+  comment: Production web server
+  group: Production
+  bash: echo "ssh deploy@web01.example.com -p 2222"; sleep 2
+
+- name: Prod db01
+  comment: Production database
+  group: Production
+  bash: echo "ssh deploy@db01.example.com"; sleep 2
+
+- name: Explicit root
+  comment: group set to root, visible in main menu
+  group: root
+  bash: echo "root entry"; sleep 2

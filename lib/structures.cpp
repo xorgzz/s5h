@@ -16,4 +16,5 @@ void print_device(Device *device)
 	std::cout << "  Name: " << device->name << std::endl;
 	std::cout << "  Comment: " << device->comment << std::endl;
 	std::cout << "  Bash: " << device->bash << std::endl;
+	std::cout << "  Group: " << device->group << std::endl;
 }

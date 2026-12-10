@@ -65,6 +65,8 @@ std::vector<Device> read_config(const char* config_file)
 			tmp_device.comment = value;
 		else if (key == "bash")
 			tmp_device.bash = value;
+		else if (key == "group")
+			tmp_device.group = value.empty() ? ROOT_GROUP : value;
 		else
 			throw_error("Unknown key in config");
 

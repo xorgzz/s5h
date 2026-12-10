@@ -11,11 +11,17 @@ int main(int argc, char* argv[])
 	const char* CONF_PATH = "./config/config.yml";
 	
 	std::vector<Device> devices;
-	if (argc > 1) {
-		devices = read_config(argv[1]);
+	try {
+		devices = read_config(argc > 1 ? argv[1] : CONF_PATH);
 	}
-	else {
-		devices = read_config(CONF_PATH);
+	catch (const std::exception& e) {
+		std::cerr << e.what() << std::endl;
+		return 1;
+	}
+
+	if (devices.empty()) {
+		std::cerr << "No devices in config" << std::endl;
+		return 1;
 	}
 
 	tui_init(std::string("s5h - SSH Menu"), devices);
