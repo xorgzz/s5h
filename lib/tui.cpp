@@ -245,7 +245,6 @@ void tui_exit()
 {
 	endwin();
 	is_tui_running = false;
-	system("clear");
 }
 
 void tui_loop()
